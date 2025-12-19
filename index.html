@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Интернет-магазин товаров для дома</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300px" height="100">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:rgb(240,148,180);stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:rgb(255,215,165);stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="100" rx="15" fill="url(#grad1)" />
+                <text x="40" y="50" font-size="32" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-weight="bold">Эко-дом</text>
+            </svg>
+        </div>
+        <h1>Интернет-магазин товаров для дома</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="cart.html">Корзина (<span id="cart-count">0</span>)</a></li>
+                <li><a href="register.php">Регистрация</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section class="products">
+            <h2>Наши товары</h2>
+            <div class="product-list">
+                <div class="product-item">
+                    <img src="img/кровать.png" alt="Кровать 2-местная">
+                    <h3>Кровать 2-местная</h3>
+                    <p class="price">55 999 ₽</p>
+                    <button class="add-to-cart" data-name="Кровать 2-местная" data-price="55999">Добавить в корзину</button>
+                </div>
+                <div class="product-item">
+                    <img src="img/стол.png" alt="Кухонный стол">
+                    <h3>Кухонный стол</h3>
+                    <p class="price">37 500 ₽</p>
+                    <button class="add-to-cart" data-name="Кухонный стол" data-price="37500">Добавить в корзину</button>
+                </div>
+                <div class="product-item">
+                    <img src="img/шкаф.png" alt="Шкаф для одежды">
+                    <h3>Шкаф для одежды</h3>
+                    <p class="price">21 000 ₽</p>
+                    <button class="add-to-cart" data-name="Шкаф для одежды" data-price="21000">Добавить в корзину</button>
+                </div>
+                <div class="product-item">
+                    <img src="img/камод.png" alt="Камод">
+                    <h3>Камод</h3>
+                    <p class="price">42 000 ₽</p>
+                    <button class="add-to-cart" data-name="Камод" data-price="42000">Добавить в корзину</button>
+                </div>
+                <div class="product-item">
+                    <img src="img/кухня.png" alt="Кухонная гарнитура">
+                    <h3>Кухонная гарнитура</h3>
+                    <p class="price">125 999 ₽</p>
+                    <button class="add-to-cart" data-name="Кухонная гарнитура" data-price="125999">Добавить в корзину</button>
+                </div>
+                <div class="product-item">
+                    <img src="img/раковина.png" alt="Раковина для умывания">
+                    <h3>Раковина</h3>
+                    <p class="price">15 000 ₽</p>
+                    <button class="add-to-cart" data-name="Раковина" data-price="15000">Добавить в корзину</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Интернет-магазин товаров для дома</p>
+    </div>
+</footer>
+
+<script>
+
+const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+addToCartButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        const productName = this.dataset.name;
+        const productPrice = parseInt(this.dataset.price);
+
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        
+        const productIndex = cart.findIndex(item => item.name === productName);
+        if (productIndex >= 0) {
+            cart[productIndex].quantity += 1;
+        } else {
+            cart.push({ name: productName, price: productPrice, quantity: 1 });
+        }
+
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        
+        updateCartCount();
+    });
+});
+
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+}
+
+
+updateCartCount();
+</script>
+
+</body>
+</html>
+?>
